@@ -1,0 +1,9 @@
+Receipt Number: RCPT-20260311-2
+Payment Method: Cash
+
+Items:
+Cappuccino x1 @ 130 = 130
+Mocha x1 @ 140 = 140
+Latte x1 @ 120 = 120
+
+Total: 390.0

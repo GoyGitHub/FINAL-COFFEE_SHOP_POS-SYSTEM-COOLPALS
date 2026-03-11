@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coolpals - Sales Reports</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #FAF8F4;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #6F4E37 0%, #8B4513 100%);
+            padding: 1rem 2rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(111, 78, 55, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #F5DEB3;
+        }
+
+        .navbar-brand i {
+            color: #D4A574;
+            font-size: 1.8rem;
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .navbar-nav a {
+            color: #F5DEB3;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+        }
+
+        .navbar-nav a:hover {
+            color: white;
+            background: rgba(212, 165, 116, 0.2);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggle {
+                display: block;
+            }
+            
+            .navbar-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: linear-gradient(135deg, #6F4E37 0%, #8B4513 100%);
+                padding: 1rem 2rem;
+                gap: 0.5rem;
+            }
+            
+            .navbar-nav.active {
+                display: flex;
+            }
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .stat-card-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+
+        .orders-table {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .orders-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .orders-table thead {
+            background: #f0f0f0;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .orders-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .orders-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .orders-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .payment-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .payment-cash { background: #4CAF50; }
+        .payment-gcash { background: #667eea; }
+        .payment-card { background: #ff9800; }
+
+        .expand-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .expand-btn:hover {
+            background: #764ba2;
+        }
+
+        .order-details {
+            display: none;
+            background: #f9f9f9;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .order-details.expanded {
+            display: block;
+        }
+
+        .order-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .controls {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-export {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-export:hover {
+            background: #45a049;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-nav {
+                gap: 1rem;
+            }
+
+            .main-content {
+                padding: 0 1rem;
+            }
+
+            .chart-wrapper {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <i class="fas fa-mug-hot"></i>
+                Coolpals
+            </div>
+            <button class="navbar-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="navbar-nav" id="navMenu">
+                <li><a href="/"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/pos"><i class="fas fa-cash-register"></i> POS</a></li>
+                <li><a href="/inventory"><i class="fas fa-warehouse"></i> Inventory</a></li>
+                <li><a href="/reports"><i class="fas fa-chart-line"></i> Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <h1>📊 Sales Reports</h1>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-icon">💰</div>
+                <div class="stat-card-label">Total Revenue</div>
+                <div class="stat-card-value" id="totalRevenue">₱0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon">📦</div>
+                <div class="stat-card-label">Total Orders</div>
+                <div class="stat-card-value" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon">💵</div>
+                <div class="stat-card-label">Average Order</div>
+                <div class="stat-card-value" id="averageOrder">₱0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon">📈</div>
+                <div class="stat-card-label">Top Payment</div>
+                <div class="stat-card-value" id="topPayment">--</div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn-export" onclick="exportToCSV()">📥 Export to CSV</button>
+            <button class="btn-export" onclick="window.print()" style="background: #2196F3;">🖨️ Print</button>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h2>Payment Methods Distribution</h2>
+                <div class="chart-wrapper">
+                    <canvas id="paymentChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h2>Top 5 Products Sold</h2>
+                <div class="chart-wrapper">
+                    <canvas id="productsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="orders-table">
+            <h2 style="padding: 2rem 2rem 1rem; color: #333;">📋 Recent Orders</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Items</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let allOrders = [];
+        let paymentChart = null;
+        let productsChart = null;
+
+        // Mobile menu toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Load reports data
+        async function loadReports() {
+            try {
+                console.log('Loading reports data...');
+                const response = await fetch('/api/orders');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                allOrders = await response.json();
+                console.log('Orders loaded:', allOrders);
+                
+                if (allOrders.length === 0) {
+                    console.warn('No orders found in database');
+                    document.getElementById('ordersBody').innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px; color: #999;">No orders yet. Start by creating your first order!</td></tr>';
+                } else {
+                    displayOrders(allOrders);
+                }
+                
+                updateStatistics();
+                updateCharts();
+            } catch (error) {
+                console.error('Error loading reports:', error);
+                document.getElementById('ordersBody').innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px; color: red;">Error loading data: ${error.message}</td></tr>`;
+            }
+        }
+
+        function updateStatistics() {
+            let totalRevenue = 0;
+            const paymentMethods = {};
+
+            allOrders.forEach(order => {
+                totalRevenue += parseFloat(order.total_amount || 0);
+                const method = order.payment_method || 'Unknown';
+                paymentMethods[method] = (paymentMethods[method] || 0) + 1;
+            });
+
+            const averageOrder = allOrders.length > 0 ? totalRevenue / allOrders.length : 0;
+            const topPaymentMethod = Object.keys(paymentMethods).length > 0 
+                ? Object.keys(paymentMethods).reduce((a, b) => 
+                    paymentMethods[a] > paymentMethods[b] ? a : b) 
+                : 'N/A';
+
+            document.getElementById('totalRevenue').textContent = 'PHP ' + totalRevenue.toFixed(2);
+            document.getElementById('totalOrders').textContent = allOrders.length;
+            document.getElementById('averageOrder').textContent = 'PHP ' + averageOrder.toFixed(2);
+            document.getElementById('topPayment').textContent = topPaymentMethod;
+        }
+
+        function displayOrders(orders) {
+            const ordersBody = document.getElementById('ordersBody');
+            ordersBody.innerHTML = '';
+
+            if (!orders || orders.length === 0) {
+                ordersBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px; color: #999;">No orders yet. Start by creating your first order on the POS page!</td></tr>';
+                return;
+            }
+
+            orders.slice().reverse().forEach(order => {
+                const date = new Date(order.created_at).toLocaleDateString('en-PH', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const paymentBadgeClass = `payment-${order.payment_method.toLowerCase().replace(/\s+/g, '-')}`;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${order.order_number}</strong></td>
+                    <td>${date}</td>
+                    <td>PHP ${parseFloat(order.total_amount).toFixed(2)}</td>
+                    <td><span class="payment-badge ${paymentBadgeClass}">${order.payment_method}</span></td>
+                    <td>${order.item_count || '--'}</td>
+                    <td><button class="expand-btn" onclick="toggleOrderDetails(${order.id})">View Details</button></td>
+                `;
+                ordersBody.appendChild(row);
+
+                // Order details row
+                const detailsRow = document.createElement('tr');
+                const detailsCell = document.createElement('td');
+                detailsCell.colSpan = 6;
+                const detailsDiv = document.createElement('div');
+                detailsDiv.id = `details-${order.id}`;
+                detailsDiv.className = 'order-details';
+                detailsDiv.innerHTML = `<p>Loading order details...</p>`;
+                detailsCell.appendChild(detailsDiv);
+                detailsRow.appendChild(detailsCell);
+                ordersBody.appendChild(detailsRow);
+            });
+        }
+
+        async function toggleOrderDetails(orderId) {
+            const detailsDiv = document.getElementById(`details-${orderId}`);
+            detailsDiv.classList.toggle('expanded');
+
+            if (detailsDiv.classList.contains('expanded') && detailsDiv.innerHTML.includes('Loading')) {
+                try {
+                    const response = await fetch(`/api/order/${orderId}`);
+                    const order = await response.json();
+                    
+                    let itemsHtml = '';
+                    if (order.items && order.items.length > 0) {
+                        order.items.forEach(item => {
+                            itemsHtml += `
+                                <div class="order-item">
+                                    <strong>${item.name}</strong> x${item.quantity} = PHP ${parseFloat(item.subtotal).toFixed(2)}
+                                </div>
+                            `;
+                        });
+                    } else {
+                        itemsHtml = '<div class="order-item"><p>No items found</p></div>';
+                    }
+                    
+                    detailsDiv.innerHTML = itemsHtml;
+                } catch (error) {
+                    console.error('Error loading order details:', error);
+                    detailsDiv.innerHTML = '<p>Error loading order details</p>';
+                }
+            }
+        }
+
+        async function updateCharts() {
+            // Process data for charts
+            const paymentMethods = {};
+            allOrders.forEach(order => {
+                const method = order.payment_method || 'Unknown';
+                paymentMethods[method] = (paymentMethods[method] || 0) + 1;
+            });
+
+            // Payment Methods Chart
+            const paymentCtx = document.getElementById('paymentChart').getContext('2d');
+            if (paymentChart) paymentChart.destroy();
+            
+            const paymentLabels = Object.keys(paymentMethods).length > 0 ? Object.keys(paymentMethods) : ['No Data'];
+            const paymentData = Object.keys(paymentMethods).length > 0 ? Object.values(paymentMethods) : [1];
+            
+            paymentChart = new Chart(paymentCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: paymentLabels,
+                    datasets: [{
+                        data: paymentData,
+                        backgroundColor: ['#4CAF50', '#667eea', '#ff9800']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // Get top products from dashboard endpoint
+            try {
+                const dashResponse = await fetch('/api/dashboard');
+                const dashData = await dashResponse.json();
+
+                const productsCtx = document.getElementById('productsChart').getContext('2d');
+                if (productsChart) productsChart.destroy();
+                
+                const productLabels = dashData.top_products.length > 0 ? dashData.top_products.map(p => p.name) : ['No Data'];
+                const productData = dashData.top_products.length > 0 ? dashData.top_products.map(p => p.total_sold) : [0];
+                
+                productsChart = new Chart(productsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: productLabels,
+                        datasets: [{
+                            label: 'Units Sold',
+                            data: productData,
+                            backgroundColor: '#667eea'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y'
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading top products:', error);
+            }
+        }
+
+        function exportToCSV() {
+            let csv = 'Order #,Date,Total,Payment Method\n';
+            allOrders.forEach(order => {
+                const date = new Date(order.created_at).toLocaleDateString();
+                csv += `"${order.order_number}","${date}","PHP ${parseFloat(order.total_amount).toFixed(2)}","${order.payment_method}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sales-report-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        window.addEventListener('load', loadReports);
+    </script>
+
+    <footer>
+        <p>&copy; 2026 All Rights Reserved Coolpals</p>
+    </footer>
+</body>
+</html>
