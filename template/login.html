@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coolpals - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* Paste your login background photo path below.
+           Example: url('/static/img/login-bg.jpg') */
+        :root {
+            /* Uses existing file:
+               /static/img/products/login_background.png */
+            --login-bg-image: url('/static/img/products/login_background.png');
+        }
+
+        body.login-page { background: #0f0705; }
+
+        body.login-page::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: var(--login-bg-image);
+            background-size: cover;
+            background-position: center;
+            filter: blur(12px) saturate(1.05) brightness(0.75);
+            transform: scale(1.08);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.login-page::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(20,10,7,0.72), rgba(20,10,7,0.30));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .login-shell {
+            min-height: calc(100vh - 64px);
+            display: grid;
+            place-items: center;
+            padding: 28px 16px;
+        }
+
+        .login-card {
+            width: min(560px, 100%);
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.22);
+            box-shadow: 0 26px 60px rgba(0,0,0,0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: rgba(255,255,255,0.92);
+        }
+
+        .login-card input:-webkit-autofill,
+        .login-card input:-webkit-autofill:hover,
+        .login-card input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #2b1b17;
+            transition: background-color 9999s ease-out 0s;
+            box-shadow: 0 0 0px 1000px rgba(255,255,255,0.90) inset;
+            border: 1px solid rgba(60,31,20,0.16);
+        }
+
+        .login-card input[type="text"],
+        .login-card input[type="password"] {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.90);
+            border: 1px solid rgba(60,31,20,0.16);
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+            transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+        }
+
+        .login-card input[type="text"]:focus,
+        .login-card input[type="password"]:focus {
+            border-color: rgba(212,165,116,0.75);
+            box-shadow: 0 0 0 4px rgba(212,165,116,0.22);
+        }
+
+        .login-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .login-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(212,165,116,0.26), rgba(111,78,55,0.20));
+            border: 1px solid rgba(255,255,255,0.20);
+        }
+        .login-mark i { color: rgba(255,255,255,0.92); font-size: 1.15rem; }
+        .login-title {
+            margin: 0;
+            font-size: 1.45rem;
+            letter-spacing: 0.2px;
+        }
+        .login-subtitle {
+            margin: 2px 0 0;
+            opacity: 0.86;
+            font-size: 0.98rem;
+        }
+
+        .form-grid { display: grid; gap: 12px; margin-top: 14px; }
+        .field { display: grid; gap: 10px; }
+        .field label { font-weight: 800; }
+
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            color: rgba(43,27,23,0.58);
+            pointer-events: none;
+            width: 18px;
+            text-align: center;
+            z-index: 2;
+        }
+        .input-wrap input { padding-left: 45px !important; padding-right: 44px; }
+        .toggle-pass {
+            position: absolute;
+            right: 10px;
+            border: 1px solid rgba(60,31,20,0.14);
+            background: rgba(255,255,255,0.70);
+            color: rgba(43,27,23,0.75);
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            transition: transform 160ms ease, background 160ms ease;
+        }
+        .toggle-pass:hover { transform: translateY(-1px); background: rgba(255,255,255,0.82); }
+
+        .login-card .btn-primary {
+            width: 100%;
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+        .login-card .btn-primary:hover { transform: translateY(-2px); }
+
+        .login-card .error-banner {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(180,35,24,0.16);
+            border: 1px solid rgba(255,255,255,0.16);
+            margin-bottom: 14px;
+        }
+
+        
+    </style>
+</head>
+<body class="login-page">
+
+    <main class="login-shell">
+        <div class="card card-pad login-card">
+            <div class="login-header">
+                <div class="login-mark" aria-hidden="true">
+                    <i class="fas fa-mug-hot"></i>
+                </div>
+                <div>
+                    <h1 class="login-title">Coolpals POS</h1>
+                    <p class="login-subtitle">Sign in to continue</p>
+                </div>
+            </div>
+
+            {% if error %}
+                <div class="error-banner">
+                    <strong style="color: rgba(255,255,255,0.92);">{{ error }}</strong>
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/login">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                            <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter username" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+                            <button class="toggle-pass" type="button" id="togglePassword" aria-label="Show password">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn-primary" type="submit">Sign in</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const toggle = document.getElementById('togglePassword');
+        const pwd = document.getElementById('password');
+
+        if (toggle && pwd) {
+            toggle.addEventListener('click', () => {
+                const isHidden = pwd.type === 'password';
+                pwd.type = isHidden ? 'text' : 'password';
+                toggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+                toggle.innerHTML = isHidden
+                    ? '<i class="fas fa-eye-slash" aria-hidden="true"></i>'
+                    : '<i class="fas fa-eye" aria-hidden="true"></i>';
+            });
+        }
+    </script>
+</body>
+</html>
+

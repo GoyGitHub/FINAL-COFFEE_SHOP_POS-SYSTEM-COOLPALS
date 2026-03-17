@@ -38,6 +38,25 @@ def generate_receipt_file(order_number, items, total, payment_method):
                 item_total += subtotal
                 
                 f.write(f"{name}\n")
+                options = item.get("options") or {}
+                if isinstance(options, dict) and options:
+                    opt_parts = []
+                    if options.get("size"):
+                        opt_parts.append(f"Size: {options.get('size')}")
+                    if options.get("temperature"):
+                        opt_parts.append(f"{options.get('temperature')}")
+                    if options.get("sugar"):
+                        opt_parts.append(f"Sugar: {options.get('sugar')}")
+                    addons = options.get("addons") or []
+                    if isinstance(addons, list) and addons:
+                        opt_parts.append("Add-ons: " + ", ".join([str(a) for a in addons if a]))
+                    if options.get("addons_total"):
+                        try:
+                            opt_parts.append(f"Add-ons total: PHP {float(options.get('addons_total')):.2f}")
+                        except Exception:
+                            pass
+                    if opt_parts:
+                        f.write("  " + " | ".join(opt_parts) + "\n")
                 f.write(f"  Qty: {quantity:>3} x PHP {price:>8.2f} = PHP {subtotal:>10.2f}\n")
             
             f.write("-" * 50 + "\n")

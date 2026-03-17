@@ -5,320 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coolpals - Inventory Management</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #FAF8F4;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, #6F4E37 0%, #8B4513 100%);
-            padding: 1rem 2rem;
-            color: white;
-            box-shadow: 0 4px 15px rgba(111, 78, 55, 0.3);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .navbar-brand {
-            font-size: 1.5rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #F5DEB3;
-        }
-
-        .navbar-brand i {
-            color: #D4A574;
-            font-size: 1.8rem;
-        }
-
-        .navbar-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .navbar-nav {
-            display: flex;
-            gap: 1.5rem;
-            list-style: none;
-        }
-
-        .navbar-nav a {
-            color: #F5DEB3;
-            text-decoration: none;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.3s;
-            padding: 0.6rem 1rem;
-            border-radius: 5px;
-        }
-
-        .navbar-nav a:hover {
-            color: white;
-            background: rgba(212, 165, 116, 0.2);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 768px) {
-            .navbar-toggle {
-                display: block;
-            }
-            
-            .navbar-nav {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: linear-gradient(135deg, #6F4E37 0%, #8B4513 100%);
-                padding: 1rem 2rem;
-                gap: 0.5rem;
-            }
-            
-            .navbar-nav.active {
-                display: flex;
-            }
-        }
-
-        .main-content {
-            max-width: 1400px;
-            margin: 2rem auto;
-            padding: 0 2rem;
-        }
-
-        h1 {
-            color: #333;
-            margin-bottom: 2rem;
-        }
-
-        .controls {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .search-box {
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-
-        .category-filter {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .category-filter:hover {
-            background: #764ba2;
-        }
-
-        .category-filter.active {
-            background: #ff6b6b;
-        }
-
-        .table-container {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        thead {
-            background: #f0f0f0;
-            border-bottom: 2px solid #667eea;
-        }
-
-        th {
-            padding: 1rem;
-            text-align: left;
-            font-weight: bold;
-            color: #333;
-        }
-
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid #eee;
-        }
-
-        tr:hover {
-            background: #f9f9f9;
-        }
-
-        .stock-badge {
-            display: inline-block;
-            padding: 0.35rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            color: white;
-        }
-
-        .stock-badge.low {
-            background: #ff6b6b;
-        }
-
-        .stock-badge.medium {
-            background: #ffa500;
-        }
-
-        .stock-badge.healthy {
-            background: #4CAF50;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .btn-small {
-            padding: 0.5rem 1rem;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .btn-edit {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-edit:hover {
-            background: #764ba2;
-        }
-
-        .btn-save {
-            background: #4CAF50;
-            color: white;
-        }
-
-        .btn-save:hover {
-            background: #45a049;
-        }
-
-        .btn-cancel {
-            background: #ddd;
-            color: #333;
-        }
-
-        .btn-cancel:hover {
-            background: #ccc;
-        }
-
-        .edit-cell {
-            background: #f0f7ff;
-        }
-
-        .edit-cell input {
-            width: 100%;
-            padding: 0.5rem;
-            border: 1px solid #667eea;
-            border-radius: 3px;
-            font-size: 0.9rem;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .stat-card-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-card-label {
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-card-value {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        @media (max-width: 768px) {
-            .controls {
-                flex-direction: column;
-            }
-
-            .search-box {
-                min-width: 100%;
-            }
-
-            table {
-                font-size: 0.85rem;
-            }
-
-            td, th {
-                padding: 0.75rem;
-            }
-
-            .action-buttons {
-                flex-direction: column;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -336,15 +23,20 @@
                 <li><a href="/pos"><i class="fas fa-cash-register"></i> POS</a></li>
                 <li><a href="/inventory"><i class="fas fa-warehouse"></i> Inventory</a></li>
                 <li><a href="/reports"><i class="fas fa-chart-line"></i> Reports</a></li>
+                <li><a href="#" onclick="event.preventDefault(); document.getElementById('logoutForm').submit();"><i class="fas fa-right-from-bracket"></i> Logout</a></li>
             </ul>
         </div>
     </nav>
+    <form id="logoutForm" method="POST" action="/logout" style="display:none;"></form>
 
-    <div class="main-content">
-        <h1>📦 Inventory Management</h1>
+    <main class="page">
+        <section class="dashboard-hero" style="margin-bottom: 24px;">
+            <h1>📦 Inventory Management</h1>
+            <p>Search, filter, and update price/stock quickly.</p>
+        </section>
 
         <!-- Statistics -->
-        <div class="stats">
+        <div class="stats grid grid-3">
             <div class="stat-card">
                 <div class="stat-card-icon">📊</div>
                 <div class="stat-card-label">Total Products</div>
@@ -363,7 +55,7 @@
         </div>
 
         <!-- Controls -->
-        <div class="controls">
+        <div class="controls card card-solid card-pad-sm" style="margin-top: 16px;">
             <div class="search-box">
                 <input type="text" id="searchBox" placeholder="🔍 Search products by name..." onkeyup="filterProducts()">
             </div>
@@ -373,7 +65,7 @@
         </div>
 
         <!-- Table -->
-        <div class="table-container">
+        <div class="table-wrap">
             <table id="inventoryTable">
                 <thead>
                     <tr>
@@ -389,7 +81,7 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </main>
 
     <script>
         let allProducts = [];
@@ -467,7 +159,7 @@
                     <td>₱${parseFloat(product.price).toFixed(2)}</td>
                     <td class="stock-cell">${product.stock}</td>
                     <td>${getStockBadge(product.stock)}</td>
-                    <td class="action-buttons">
+                    <td class="row-actions">
                         <button class="btn-small btn-edit" onclick="editRow(${product.id})">Edit</button>
                     </td>
                 `;
@@ -485,7 +177,7 @@
                 <td class="edit-cell"><input type="number" value="${product.price}" step="0.01" id="price-${productId}"></td>
                 <td class="edit-cell"><input type="number" value="${product.stock}" id="stock-${productId}"></td>
                 <td>${getStockBadge(product.stock)}</td>
-                <td class="action-buttons">
+                <td class="row-actions">
                     <button class="btn-small btn-save" onclick="saveRow(${productId})">Save</button>
                     <button class="btn-small btn-cancel" onclick="cancelEdit(${productId})">Cancel</button>
                 </td>

@@ -1,0 +1,28 @@
+==================================================
+         COOLPALS COFFEE SHOP
+            Receipt
+==================================================
+
+Receipt #:  RCPT-20260317-6
+Date/Time:  2026-03-17 19:55:08
+Payment:    Cash
+--------------------------------------------------
+
+ITEMS PURCHASED:
+--------------------------------------------------
+Espresso
+  Qty:  13 x PHP   100.00 = PHP    1300.00
+Americano
+  Qty:   6 x PHP   110.00 = PHP     660.00
+Croissant
+  Qty:   2 x PHP    90.00 = PHP     180.00
+Green Tea
+  Qty:   3 x PHP   110.00 = PHP     330.00
+Hot Chocolate
+  Qty:   7 x PHP   120.00 = PHP     840.00
+--------------------------------------------------
+TOTAL AMOUNT:       PHP    3310.00
+==================================================
+Thank you for your purchase!
+Please visit us again soon!
+==================================================

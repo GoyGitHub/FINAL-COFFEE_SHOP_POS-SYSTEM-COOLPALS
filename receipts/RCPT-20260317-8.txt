@@ -1,0 +1,21 @@
+==================================================
+         COOLPALS COFFEE SHOP
+            Receipt
+==================================================
+
+Receipt #:  RCPT-20260317-8
+Date/Time:  2026-03-17 20:23:52
+Payment:    GCash
+--------------------------------------------------
+
+ITEMS PURCHASED:
+--------------------------------------------------
+Mocha
+  Size: Large | Cold | Sugar: 0% | Add-ons: Extra shot, Whipped cream, Caramel drizzle, Oat milk
+  Qty:   1 x PHP   140.00 = PHP     140.00
+--------------------------------------------------
+TOTAL AMOUNT:       PHP     140.00
+==================================================
+Thank you for your purchase!
+Please visit us again soon!
+==================================================

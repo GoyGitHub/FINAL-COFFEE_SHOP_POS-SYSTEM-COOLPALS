@@ -1,17 +1,29 @@
 let cart = [];
 
 function addToCart(product) {
-    const existing = cart.find(item => item.id === product.id);
+    const options = product.options || {};
+    const variantKey = buildVariantKey(product.id, options);
+    const existing = cart.find(item => item.variantKey === variantKey);
     if (existing) {
         existing.quantity += 1;
     } else {
-        cart.push({...product, quantity: 1});
+        cart.push({...product, options, variantKey, quantity: 1});
     }
     updateCart();
 }
 
+function buildVariantKey(productId, options) {
+    const normalized = {
+        size: options.size || "Regular",
+        temperature: options.temperature || "Hot",
+        sugar: options.sugar || "50%",
+        addons: Array.isArray(options.addons) ? options.addons.slice().sort() : []
+    };
+    return `${productId}|${normalized.size}|${normalized.temperature}|${normalized.sugar}|${normalized.addons.join(",")}`;
+}
+
 function removeFromCart(productId) {
-    cart = cart.filter(item => item.id !== productId);
+    cart = cart.filter(item => item.variantKey !== productId);
     updateCart();
 }
 
@@ -42,12 +54,24 @@ function updateCart() {
         const subtotal = price * quantity;
         total += subtotal;
 
+        const opt = item.options || {};
+        const addonText = Array.isArray(opt.addons) && opt.addons.length ? ` • Add-ons: ${opt.addons.join(", ")}` : "";
+        const addonsTotal = (parseFloat(opt.addons_total) || 0) > 0 ? ` • +₱${parseFloat(opt.addons_total).toFixed(2)}` : "";
+        const optionsText = (opt.size || opt.temperature || opt.sugar || addonText)
+            ? `<div style="color:#6b5a52; font-size:0.85rem; margin-top:2px;">
+                    ${opt.size ? opt.size : ""}${opt.temperature ? ` • ${opt.temperature}` : ""}${opt.sugar ? ` • Sugar: ${opt.sugar}` : ""}${addonText}${addonsTotal}
+               </div>`
+            : "";
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
-            <td>${item.name}</td>
+            <td>
+                <div style="font-weight:800;">${item.name}</div>
+                ${optionsText}
+            </td>
             <td>${item.quantity}</td>
             <td>₱${parseFloat(item.price).toFixed(2)}</td>
-            <td><button class="remove-btn" onclick="removeFromCart(${item.id})">✕</button></td>
+            <td><button class="remove-btn" onclick="removeFromCart('${item.variantKey}')">✕</button></td>
         `;
         cartBody.appendChild(tr);
     });
@@ -71,7 +95,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 id: item.id,
                 name: item.name,
                 quantity: parseInt(item.quantity) || 0,
-                price: parseFloat(item.price) || 0
+                price: parseFloat(item.price) || 0,
+                options: item.options || {}
             }));
 
             fetch("/api/order", {

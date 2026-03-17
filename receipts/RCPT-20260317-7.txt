@@ -1,0 +1,30 @@
+==================================================
+         COOLPALS COFFEE SHOP
+            Receipt
+==================================================
+
+Receipt #:  RCPT-20260317-7
+Date/Time:  2026-03-17 20:03:48
+Payment:    Card
+--------------------------------------------------
+
+ITEMS PURCHASED:
+--------------------------------------------------
+Mocha
+  Qty:   4 x PHP   140.00 = PHP     560.00
+Cheesecake
+  Qty:   2 x PHP   120.00 = PHP     240.00
+Croissant
+  Qty:   2 x PHP    90.00 = PHP     180.00
+Green Tea
+  Qty:   3 x PHP   110.00 = PHP     330.00
+Hot Chocolate
+  Qty:   2 x PHP   120.00 = PHP     240.00
+Caramel Macchiato
+  Qty:   4 x PHP   150.00 = PHP     600.00
+--------------------------------------------------
+TOTAL AMOUNT:       PHP    2150.00
+==================================================
+Thank you for your purchase!
+Please visit us again soon!
+==================================================
