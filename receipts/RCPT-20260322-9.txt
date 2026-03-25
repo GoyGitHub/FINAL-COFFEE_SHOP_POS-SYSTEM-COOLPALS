@@ -1,0 +1,29 @@
+==================================================
+         COOLPALS COFFEE SHOP
+            Receipt
+==================================================
+
+Receipt #:  RCPT-20260322-9
+Date/Time:  2026-03-22 21:00:52
+Payment:    Card
+--------------------------------------------------
+
+ITEMS PURCHASED:
+--------------------------------------------------
+Espresso
+  Size: Regular | Hot | Sugar: 0% | Add-ons: Whipped cream, Caramel drizzle, Oat milk | Add-ons total: PHP 75.00
+  Qty:   1 x PHP   175.00 = PHP     175.00
+Cheesecake
+  Qty:   7 x PHP   120.00 = PHP     840.00
+Green Tea
+  Size: Regular | Hot | Sugar: 0% | Add-ons: Whipped cream, Caramel drizzle, Oat milk | Add-ons total: PHP 75.00
+  Qty:   1 x PHP   185.00 = PHP     185.00
+Caramel Macchiato
+  Size: Regular | Cold | Sugar: 75% | Add-ons: Whipped cream, Caramel drizzle, Oat milk | Add-ons total: PHP 75.00
+  Qty:   1 x PHP   225.00 = PHP     225.00
+--------------------------------------------------
+TOTAL AMOUNT:       PHP    1425.00
+==================================================
+Thank you for your purchase!
+Please visit us again soon!
+==================================================
